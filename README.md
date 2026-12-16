@@ -3,6 +3,8 @@
 Install [mAIstro](https://github.com/aviflombaum/maistro) on macOS 13 or newer.
 
 ```sh
+brew tap aviflombaum/tap
+brew trust --cask aviflombaum/tap/maistro
 brew install --cask aviflombaum/tap/maistro
 open -a mAIstro
 maistro doctor

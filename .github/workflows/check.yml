@@ -17,8 +17,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           brew tap aviflombaum/tap "$GITHUB_WORKSPACE"
-          brew readall --arch=all aviflombaum/tap
           brew trust --cask aviflombaum/tap/maistro
+          brew readall --arch=all aviflombaum/tap
           brew install --cask aviflombaum/tap/maistro
           maistro version
           maistro setup --omakase --no-open --no-starter-skills
