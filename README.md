@@ -1,6 +1,6 @@
 # Avi Flombaum’s Homebrew tap
 
-Install [mAIstro](https://github.com/aviflombaum/maistro) on an Apple silicon Mac running macOS 13 or newer.
+Install [mAIstro](https://github.com/aviflombaum/maistro) on an Apple silicon Mac running macOS 26 or newer.
 
 ```sh
 brew tap aviflombaum/tap
