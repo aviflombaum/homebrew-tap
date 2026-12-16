@@ -1,6 +1,6 @@
 cask "maistro" do
-  version "1.3.2"
-  sha256 "6f85f5245dfe8d4becfcbb25825b60083e115ed47a2d26cff018e61169f85121"
+  version "1.4.0"
+  sha256 "30631a38c3d84afe446262905d456a8e1311fd7479076c0c7226f01e39e650d2"
 
   url "https://github.com/aviflombaum/maistro/releases/download/v#{version}/mAIstro-#{version}-arm64.dmg"
   name "mAIstro"
@@ -9,7 +9,7 @@ cask "maistro" do
 
   auto_updates true
   depends_on arch: :arm64
-  depends_on macos: :ventura
+  depends_on macos: ">= :tahoe"
 
   app "mAIstro.app"
   binary "#{appdir}/mAIstro.app/Contents/MacOS/maistro-cli", target: "maistro"
