@@ -1,0 +1,32 @@
+name: Test mAIstro cask
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          brew tap aviflombaum/tap "$GITHUB_WORKSPACE"
+          brew readall --arch=all aviflombaum/tap
+          brew trust --cask aviflombaum/tap/maistro
+          brew install --cask aviflombaum/tap/maistro
+          maistro version
+          maistro setup --omakase --no-open --no-starter-skills
+          id=$(echo '{"title":"Cask install","blocks":[{"id":"a","kind":"card","title":"Keep me"}]}' | maistro show --silent - | plutil -extract id raw -o - -)
+          brew reinstall --cask aviflombaum/tap/maistro
+          maistro setup --omakase --no-open --no-starter-skills
+          maistro get "$id" --json | grep -q 'Keep me'
+          brew uninstall --cask aviflombaum/tap/maistro
+          test -f "$HOME/.local/state/maistro/palette.db"
+          test ! -e "$HOME/Library/LaunchAgents/dev.maistro.daemon.plist"
+          test ! -e "$(brew --prefix)/bin/maistro"
