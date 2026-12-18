@@ -1,6 +1,6 @@
 cask "maistro" do
-  version "1.4.0"
-  sha256 "30631a38c3d84afe446262905d456a8e1311fd7479076c0c7226f01e39e650d2"
+  version "1.5.0"
+  sha256 "a3cdcd639edd79f0fc2f12d53f9b8d2e3615cf5012c9a80dcc553fa81685509f"
 
   url "https://github.com/aviflombaum/maistro/releases/download/v#{version}/mAIstro-#{version}-arm64.dmg"
   name "mAIstro"
